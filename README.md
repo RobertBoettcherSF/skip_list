@@ -2,6 +2,20 @@
 
 A probabilistic skip list data structure implementation in Ada with SPARK formal verification support. Skip lists provide expected O(log n) search, insert, and delete operations through probabilistic level assignment, making them an excellent alternative to balanced trees for verification purposes.
 
+## Contents
+
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+- [API Reference](#api-reference)
+- [SPARK Verification Status](#spark-verification-status)
+- [Implementation Details](#implementation-details)
+- [Usage Example](#usage-example)
+- [Verification](#verification)
+- [Performance](#performance)
+- [License](#license)
+- [References](#references)
+
 ## Features
 
 - **Probabilistic Level Assignment**: Uses geometric distribution (P = 0.5) for node levels
@@ -228,23 +242,6 @@ gnatprove -P skip_list.gpr --level=4 --report=html
 - **Delete**: O(log n) expected
 - **Space**: O(n) expected
 
-## Version History
-
-- **0.30**: Add preconditions to Key and Value functions
-- **0.29**: Mark procedures using access components as SPARK_Mode Off
-- **0.28**: Convert Min_Key to procedure for SPARK
-- **0.27**: Fix borrow checker by using in out mode consistently
-- **0.26**: Fix Contains call in Insert procedure
-- **0.25**: Convert Contains from function to procedure
-- **0.24**: Fix SPARK borrow checker issues
-- **0.23**: Fix SPARK parameter passing and Global aspects
-- **0.22**: Convert functions to procedures for SPARK compatibility
-- **0.21**: Fix SPARK writability and termination issues
-- **0.20**: Fix SPARK global state and access type equality issues
-- **0.19**: Convert Insert and Delete from functions to procedures
-- **0.18**: Re-enable SPARK mode with selective SPARK_Mode Off pragmas
-- **0.16**: Fix Count_Type arithmetic and implicit dereference warnings
-
 ## License
 
 Provided as-is for educational and verification purposes.
@@ -253,3 +250,5 @@ Provided as-is for educational and verification purposes.
 
 - [Skip List Wikipedia](https://en.wikipedia.org/wiki/Skip_list)
 - [Ada SPARK Documentation](https://docs.adacore.com/spark2014-docs/html/lrm/)
+
+The version history is in [CHANGELOG.md](CHANGELOG.md).
