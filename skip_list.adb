@@ -234,7 +234,6 @@ package body Skip_List is
       Update : Update_Array;
       
       Current : Node_Access := List.Head;
-      Lvl : Level_Type := List.Current_Level;
       New_Level : Level_Type;
       New_Node : Node_Access;
       
@@ -253,7 +252,7 @@ package body Skip_List is
       end loop;
       
       -- Find the insertion positions at each level
-      while Lvl >= 0 loop
+      for Lvl in reverse 0 .. List.Current_Level loop
          -- Move forward while the next node's key is less than the insertion key
          while Current.Forward(Lvl) /= null and then 
                Current.Forward(Lvl).all.Key < Key loop
@@ -263,8 +262,6 @@ package body Skip_List is
          -- Store the update position for this level
          Update(Lvl) := Current;
           
-         -- Move down to the next level
-         Lvl := Lvl - 1;
       end loop;
       
       -- Generate a random level for the new node
@@ -304,7 +301,6 @@ package body Skip_List is
       Update : Update_Array;
       
       Current : Node_Access := List.Head;
-      Lvl : Level_Type := List.Current_Level;
       Node_To_Delete : Node_Access;
       
    begin
@@ -314,7 +310,7 @@ package body Skip_List is
       end loop;
       
       -- Find the node to delete at each level
-      while Lvl >= 0 loop
+      for Lvl in reverse 0 .. List.Current_Level loop
          -- Move forward while the next node's key is less than the deletion key
          while Current.Forward(Lvl) /= null and then 
                Current.Forward(Lvl).all.Key < Key loop
@@ -324,8 +320,6 @@ package body Skip_List is
          -- Store the update position for this level
          Update(Lvl) := Current;
           
-         -- Move down to the next level
-         Lvl := Lvl - 1;
       end loop;
       
       -- Check if the node exists at level 0

@@ -16,20 +16,12 @@ project Skip_List is
    for Object_Dir use "obj";
    for Exec_Dir use "bin";
 
-   -- Main source file
-   for Main use ("skip_list.adb");
+   -- Main program: the test program (skip_list.adb is a package body)
+   for Main use ("test_skip_list.adb");
 
-   -- Compiler settings
+   -- Compiler settings: Ada 2022, all warnings, assertions enabled
    package Compiler is
-      for Default_Switches ("Ada") use (
-         "-gnatN",       -- No assert pragma suppression
-         "-gnatp",       -- Suppress info messages
-         "-gnata",       -- Enable assertions
-         "-gnatf",       -- Full error messages
-         "-gnatw.e",     -- Warn on unreachable code
-         "-gnatw.s",     -- Warn on suspicious conversions
-         "-gnatw.x"      -- Warn on unused variables
-      );
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa", "-gnata");
    end Compiler;
 
 end Skip_List;

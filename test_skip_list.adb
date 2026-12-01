@@ -7,18 +7,22 @@
 --  Date: 2024
 
 with Ada.Text_IO;
+with Ada.Exceptions;
+with Ada.Containers;
 with Skip_List;
 
 procedure Test_Skip_List is
    -- Use Skip_List package
    use Skip_List;
+   use type Ada.Containers.Count_Type;
    
    -- Test list
    List : Skip_List_Type;
    
    -- Test variables
    Success : Boolean;
-   Value : Element_Type;
+   Found_Value : Element_Type;
+   Next_Pos : Cursor;
    Cursor_Pos : Cursor;
    
 begin
@@ -113,15 +117,15 @@ begin
    
    -- Test Search
    Ada.Text_IO.Put_Line("\n--- Testing Search ---");
-   Search(List, 10, Value, Success);
-   if Success and Value = 100 then
+   Search(List, 10, Found_Value, Success);
+   if Success and Found_Value = 100 then
       Ada.Text_IO.Put_Line("✓ Found (10, 100) (correct).");
    else
       Ada.Text_IO.Put_Line("✗ Failed to find (10, 100) (incorrect).");
    end if;
    
-   Search(List, 20, Value, Success);
-   if Success and Value = 200 then
+   Search(List, 20, Found_Value, Success);
+   if Success and Found_Value = 200 then
       Ada.Text_IO.Put_Line("✓ Found (20, 200) (correct).");
    else
       Ada.Text_IO.Put_Line("✗ Failed to find (20, 200) (incorrect).");
@@ -129,18 +133,18 @@ begin
    
    -- Test Min_Key and Max_Key
    Ada.Text_IO.Put_Line("\n--- Testing Min/Max Key ---");
-   Min_Key(List, Value);
-   if Value = 5 then
+   Min_Key(List, Found_Value);
+   if Found_Value = 5 then
       Ada.Text_IO.Put_Line("✓ Min_Key is 5 (correct).");
    else
-      Ada.Text_IO.Put_Line("✗ Min_Key is " & Value'Image & " (incorrect).");
+      Ada.Text_IO.Put_Line("✗ Min_Key is " & Found_Value'Image & " (incorrect).");
    end if;
    
-   Max_Key(List, Value);
-   if Value = 20 then
+   Max_Key(List, Found_Value);
+   if Found_Value = 20 then
       Ada.Text_IO.Put_Line("✓ Max_Key is 20 (correct).");
    else
-      Ada.Text_IO.Put_Line("✗ Max_Key is " & Value'Image & " (incorrect).");
+      Ada.Text_IO.Put_Line("✗ Max_Key is " & Found_Value'Image & " (incorrect).");
    end if;
    
    -- Test Iterator
@@ -165,7 +169,8 @@ begin
       Ada.Text_IO.Put(", ");
       Ada.Text_IO.Put(Value(Cursor_Pos)'Image);
       Ada.Text_IO.Put_Line(")");
-      Next(List, Cursor_Pos, Cursor_Pos);
+      Next(List, Cursor_Pos, Next_Pos);
+      Cursor_Pos := Next_Pos;
    end loop;
    
    -- Test Delete
@@ -219,9 +224,9 @@ begin
    Initialize(List);
    
    -- Insert some elements
-   Insert(List, 1, 10);
-   Insert(List, 2, 20);
-   Insert(List, 3, 30);
+   Insert(List, 1, 10, Success);
+   Insert(List, 2, 20, Success);
+   Insert(List, 3, 30, Success);
    
    -- Get current level (should be deterministic with seed 42)
    Ada.Text_IO.Put("  Current level with seed 42: ");
@@ -234,7 +239,8 @@ exception
       Ada.Text_IO.Put_Line("✗ Empty_List_Error exception raised.");
    when Duplicate_Key_Error =>
       Ada.Text_IO.Put_Line("✗ Duplicate_Key_Error exception raised.");
-   when others =>
-      Ada.Text_IO.Put_Line("✗ Unexpected exception: " & Ada.Exceptions.Exception_Name(Ada.Exceptions.Last_Exception) & ": " & 
-                          Ada.Exceptions.Exception_Message(Ada.Exceptions.Last_Exception));
+   when E : others =>
+      Ada.Text_IO.Put_Line ("✗ Unexpected exception: "
+                            & Ada.Exceptions.Exception_Name (E) & ": "
+                            & Ada.Exceptions.Exception_Message (E));
 end Test_Skip_List;
